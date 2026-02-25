@@ -12,31 +12,31 @@
 
 ---
 
-## 阶段二：后端实现 (The Engine)
+## 阶段二：后端实现 (The Engine) ✅
 
 ### 2.1 数据层
 
-- [ ] 创建 SQLite 表（root_domains、subdomains）
+- [x] 创建 SQLite 表（root_domains、subdomains）
   - 验收：`go run ./cmd/api` 启动后自动建表，`sqlite3 data/domain-watcher.db ".tables"` 能看到两张表
-- [ ] 实现数据库初始化逻辑（建表或迁移）
+- [x] 实现数据库初始化逻辑（建表或迁移）
   - 验收：重复启动不报错，表已存在则跳过
-- [ ] 实现 RootDomain 与 Subdomain 数据访问（查询/插入）
+- [x] 实现 RootDomain 与 Subdomain 数据访问（查询/插入）
   - 验收：有可调用的函数完成 CRUD，单元测试或手动验证
 
 ### 2.2 API 实现
 
-- [ ] `GET /domains` — 返回主域名列表
+- [x] `GET /domains` — 返回主域名列表
   - 验收：`curl http://localhost:7080/domains` 返回 JSON 数组（status 200）
-- [ ] `GET /domains/:id/records` — 返回指定主域的子记录
+- [x] `GET /domains/:id/records` — 返回指定主域的子记录
   - 验收：`curl http://localhost:7080/domains/1/records` 返回该域名下的子记录 JSON 数组；不存在的 id 返回 404
-- [ ] `POST /records/:id/ping` — 模拟 Ping，随机返回成功/超时
+- [x] `POST /records/:id/ping` — 模拟 Ping，随机返回成功/超时
   - 验收：`curl -X POST http://localhost:7080/records/1/ping` 随机返回 `{"status":"ok","latency":"XXms"}` 或 `{"status":"timeout"}`
-- [ ] 添加 CORS 中间件支持
+- [x] 添加 CORS 中间件支持
   - 验收：响应头包含 `Access-Control-Allow-Origin`，前端跨域请求不报错
 
 ### 2.3 数据填充
 
-- [ ] 创建 seed 逻辑，录入 example.com 及子记录
+- [x] 创建 seed 逻辑，录入 example.com 及子记录
   - 验收：启动后 `curl http://localhost:7080/domains` 至少返回 1 条主域名；`curl http://localhost:7080/domains/1/records` 返回 5 条子记录（www/api/mail/drive/calendar）
   - Seed SQL 见 [design.md § 6](./design.md)
 
