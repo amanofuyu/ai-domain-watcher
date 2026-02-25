@@ -42,42 +42,42 @@
 
 ---
 
-## 阶段三：前端构建 (The Face)
+## 阶段三：前端构建 (The Face) ✅
 
 ### 3.1 数据获取
 
-- [ ] 配置 `runtimeConfig.public.apiBaseUrl`
+- [x] 配置 `runtimeConfig.public.apiBaseUrl`
   - 验收：`nuxt.config.ts` 中配置正确，组件中可通过 `useRuntimeConfig()` 获取
-- [ ] 实现 `useDomains()` 获取主域名列表
+- [x] 实现 `useDomains()` 获取主域名列表
   - 验收：页面加载后控制台/DevTools Network 可见 `GET /domains` 请求，返回数据
-- [ ] 实现 `useDomainRecords(id)` 获取子记录
+- [x] 实现 `useDomainRecords(id)` 获取子记录
   - 验收：传入 domainId 后发起 `GET /domains/:id/records`，返回子记录数组
 
 ### 3.2 界面结构
 
-- [ ] 主域名作为大容器卡片标题
+- [x] 主域名作为大容器卡片标题
   - 验收：页面可见 "example.com" 卡片，标题含域名和注册商
-- [ ] 子域名作为卡片内列表项
+- [x] 子域名作为卡片内列表项
   - 验收：卡片内列出 www、api、mail、drive、calendar 等子记录
-- [ ] 树形/分组结构清晰可见
+- [x] 树形/分组结构清晰可见
   - 验收：肉眼可一眼区分哪些子域名属于哪个主域名
 
 ### 3.3 视觉标签
 
-- [ ] A 记录 — 蓝色 Badge
-- [ ] CNAME — 紫色 Badge
-- [ ] MX — 橙色 Badge
+- [x] A 记录 — 蓝色 Badge
+- [x] CNAME — 紫色 Badge
+- [x] MX — 橙色 Badge
   - 验收：三种类型 badge 颜色明显不同，使用 DaisyUI badge 组件
 
 ### 3.4 动态交互
 
-- [ ] 每个子记录旁添加「检测」按钮
+- [x] 每个子记录旁添加「检测」按钮
   - 验收：按钮可点击，有图标或文字标识
-- [ ] 点击后显示 Loading 动画
+- [x] 点击后显示 Loading 动画
   - 验收：点击到结果返回前有 spinner 或 skeleton 动画
-- [ ] 调用 `POST /records/:id/ping`
+- [x] 调用 `POST /records/:id/ping`
   - 验收：DevTools Network 可见 POST 请求
-- [ ] 成功显示 `✅ Online (24ms)`，失败显示 `❌ Offline`
+- [x] 成功显示 `✅ Online (24ms)`，失败显示 `❌ Offline`
   - 验收：多次点击可随机出现两种结果
 
 ---

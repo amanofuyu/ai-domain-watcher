@@ -7,7 +7,7 @@
         </NuxtLink>
       </div>
     </header>
-    <main class="container mx-auto p-4">
+    <main class="container mx-auto px-2 py-3 sm:px-4 sm:py-4">
       <slot />
     </main>
   </div>
