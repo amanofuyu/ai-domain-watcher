@@ -2,6 +2,8 @@
 
 域名与 DNS 监控台，为站长和运维人员设计。将平铺的数据库记录转换为树形/分组视图，清晰展示主域名与子域名的层级结构。
 
+![Screenshot](./Screenshot.png)
+
 ## 技术栈
 
 - **Monorepo**: Turborepo + pnpm
